@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Widget</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 15px;
+      background: transparent;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .search-box {
+      display: flex;
+      width: 100%;
+      max-width: 500px;
+      background-color: #1e1e1e;
+      border: 2px solid #333;
+      border-radius: 25px;
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .search-box:focus-within {
+      border-color: #00d2ff;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      background-color: #00d2ff;
+      color: #000000;
+      border: none;
+      border-radius: 20px;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #00b8e6;
+    }
+  </style>
+</head>
+<body>
+
+  <form class="search-box" action="https://mojeek.com" method="get" target="_blank">
+    <input type="text" name="q" placeholder="Search the web..." required>
+    <button type="submit">Search</button>
+  </form>
+
+</body>
+</html>
