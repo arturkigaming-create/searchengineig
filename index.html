@@ -3,38 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Search Widget</title>
+  <title>Web Search</title>
   <style>
     body {
       margin: 0;
       padding: 15px;
-      background: transparent;
+      background-color: #121212;
+      color: #ffffff;
       font-family: Arial, sans-serif;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
     }
 
-    .search-box {
+    .search-bar {
       display: flex;
       width: 100%;
-      max-width: 500px;
+      max-width: 600px;
       background-color: #1e1e1e;
       border: 2px solid #333;
       border-radius: 25px;
-      overflow: hidden;
       padding: 4px;
+      margin-bottom: 15px;
     }
 
-    .search-box:focus-within {
+    .search-bar:focus-within {
       border-color: #00d2ff;
     }
 
-    input[type="text"] {
+    input {
       flex: 1;
       border: none;
       background: transparent;
-      color: #ffffff;
+      color: white;
       padding: 10px 16px;
       font-size: 16px;
       outline: none;
@@ -42,7 +43,7 @@
 
     button {
       background-color: #00d2ff;
-      color: #000000;
+      color: black;
       border: none;
       border-radius: 20px;
       padding: 10px 20px;
@@ -51,17 +52,33 @@
       cursor: pointer;
     }
 
-    button:hover {
-      background-color: #00b8e6;
+    iframe {
+      width: 100%;
+      max-width: 900px;
+      height: 550px;
+      border: 2px solid #333;
+      border-radius: 12px;
+      background-color: #ffffff;
     }
   </style>
 </head>
 <body>
 
-  <form class="search-box" action="https://mojeek.com" method="get" target="_blank">
-    <input type="text" name="q" placeholder="Search the web..." required>
-    <button type="submit">Search</button>
-  </form>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search the web..." onkeypress="if(event.key==='Enter') runSearch()">
+    <button onclick="runSearch()">Search</button>
+  </div>
+
+  <!-- Results load right inside this box -->
+  <iframe id="resultsFrame" src="https://mojeek.com"></iframe>
+
+  <script>
+    function runSearch() {
+      const q = document.getElementById("searchInput").value.trim();
+      if (!q) return;
+      document.getElementById("resultsFrame").src = "https://mojeek.com" + encodeURIComponent(q);
+    }
+  </script>
 
 </body>
 </html>
